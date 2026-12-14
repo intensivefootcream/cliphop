@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ClipHop</string>
+    <string name="tagline">Your iPhone clipboard, on this tablet</string>
+    <string name="tile_label">ClipHop</string>
+    <string name="tile_on">Ready</string>
+    <string name="on">On</string>
+    <string name="off">Off</string>
+    <string name="turn_on">Start receiving</string>
+    <string name="turn_off">Turn off</string>
+    <string name="add">Add</string>
+    <string name="allow">Allow</string>
+    <string name="done">✓ Done</string>
+    <string name="clear">Clear</string>
+    <string name="copied">Copied</string>
+    <string name="copy_again">Copy again</string>
+    <string name="tap_to_copy">tap to copy</string>
+
+    <string name="status_on">📋 Ready for your iPhone</string>
+    <string name="status_off">ClipHop is off</string>
+    <string name="status_off_sub">Tap below, or use the Quick Settings tile</string>
+
+    <string name="modes_header">HOW CLIPS ARRIVE</string>
+    <string name="mode_wifi">Same Wi-Fi</string>
+    <string name="mode_wifi_why">Instant. The iPhone sends straight to this tablet. No account needed.</string>
+    <string name="mode_cloud">Anywhere, through your Dropbox</string>
+    <string name="mode_cloud_why">Works on any network. Clips pass through a folder in your own Dropbox and are deleted right after.</string>
+    <string name="connect_dropbox">Connect Dropbox</string>
+    <string name="disconnect">Disconnect</string>
+    <string name="disconnect_title">Disconnect Dropbox?</string>
+    <string name="disconnect_msg">ClipHop will forget your Dropbox sign-in. Your “Hop via Dropbox” Shortcut stops working until you connect again and update it.</string>
+    <string name="dbx_linked">Dropbox connected (folder Apps/ClipHop)</string>
+    <string name="dbx_not_linked">Dropbox not connected</string>
+    <string name="dbx_browser_hint">Sign in to Dropbox and tap Allow. Then come back to ClipHop.</string>
+    <string name="dbx_connecting">Dropbox: connecting…</string>
+    <string name="dbx_watching">Dropbox: watching for clips</string>
+    <string name="dbx_offline">Dropbox: offline, retrying</string>
+    <string name="dbx_signed_out">Dropbox: signed out, connect again</string>
+    <string name="no_browser">No web browser found to sign in to Dropbox.</string>
+    <string name="own_key">Use my own Dropbox app key</string>
+    <string name="own_key_why">Optional. Paste the App key of a Dropbox app you created yourself (App folder access). Leave empty to use ClipHop’s.</string>
+
+    <string name="iphone_header">SET UP YOUR IPHONE</string>
+    <string name="setup_scan">Scan with the iPhone camera, on the same Wi-Fi. It opens a page with the exact Shortcut steps and Copy buttons.</string>
+    <string name="setup_needs_wifi">Turn ClipHop on with “Same Wi-Fi” to show the setup QR code. You only need it once, at home.</string>
+    <string name="new_code">New pairing code</string>
+    <string name="new_code_msg">Makes a new secret for the Wi-Fi Shortcut. Your current Shortcut will stop working until you paste the new code into it.</string>
+
+    <string name="history_header">RECENT CLIPS</string>
+    <string name="history_empty">Nothing yet. Run your Shortcut on the iPhone.</string>
+
+    <string name="setup_header">ONE-TIME SETUP</string>
+    <string name="perm_notif">Notifications</string>
+    <string name="perm_notif_why">Shows each clip as it arrives, with a Copy again button</string>
+    <string name="perm_battery">Ignore battery optimisation</string>
+    <string name="perm_battery_why">Stops Samsung from putting ClipHop to sleep</string>
+    <string name="add_tile">Quick Settings tile</string>
+    <string name="add_tile_why">Add the “ClipHop” on/off button to your swipe-down panel</string>
+    <string name="tile_added">Tile added. Swipe down to use it.</string>
+    <string name="tile_already">The tile is already in your Quick Settings panel.</string>
+    <string name="tile_manual">Swipe down twice, tap the pencil (Edit), and drag “ClipHop” into the panel.</string>
+
+    <string name="channel_listening">Ready to receive</string>
+    <string name="channel_clips">Received clips</string>
+    <string name="notif_title">ClipHop is ready</string>
+    <string name="notif_wifi">Wi-Fi: %1$s</string>
+    <string name="notif_clip_copied">Copied from iPhone (%1$s)</string>
+    <string name="notif_clip_tap">From iPhone (%1$s): tap Copy again</string>
+    <string name="source_wifi">Wi-Fi</string>
+    <string name="source_dropbox">Dropbox</string>
+    <string name="server_port_busy">Port %1$d is busy. Restart the tablet or turn ClipHop off and on.</string>
+
+    <string name="footer">No ClipHop server exists. Clips go from your iPhone to this tablet, directly or through your own Dropbox. No ads, no analytics.</string>
+</resources>

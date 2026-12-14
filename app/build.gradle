@@ -1,0 +1,64 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Release signing comes from environment variables (locally or from GitHub
+// Actions secrets). Nothing secret is stored in this repository. Without them,
+// the release build is signed with the standard debug key so it still installs.
+def ksFile = System.getenv('CLIPHOP_KEYSTORE') ?: 'keystore/cliphop.jks'
+def ksPass = System.getenv('CLIPHOP_KEYSTORE_PASSWORD')
+def hasReleaseKey = file(ksFile).exists() && ksPass != null
+
+// Your Dropbox app key (not a secret). Each user can also paste their own in the app.
+def dropboxKey = System.getenv('CLIPHOP_DROPBOX_APP_KEY') ?: (project.findProperty('cliphopDropboxAppKey') ?: '')
+
+android {
+    namespace 'app.cliphop'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'app.cliphop'
+        minSdk 29
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+        buildConfigField 'String', 'DROPBOX_APP_KEY', "\"${dropboxKey}\""
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    signingConfigs {
+        if (hasReleaseKey) {
+            release {
+                storeFile file(ksFile)
+                storePassword ksPass
+                keyAlias System.getenv('CLIPHOP_KEY_ALIAS') ?: 'cliphop'
+                keyPassword System.getenv('CLIPHOP_KEY_PASSWORD') ?: ksPass
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // CLIPHOP_UNSIGNED=1 builds an unsigned APK, to be signed afterwards with apksigner.
+            signingConfig hasReleaseKey ? signingConfigs.release
+                    : (System.getenv('CLIPHOP_UNSIGNED') ? null : signingConfigs.debug)
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+// No external libraries: the app uses only the Android framework.
+// The QR code generator (io.nayuki.qrcodegen, MIT) is included as source.
