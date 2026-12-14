@@ -110,8 +110,8 @@ final class SetupPage {
                 .append("<li><b>Action button</b> (iPhone 15 Pro and later): Settings → Action Button → Shortcut.</li>")
                 .append("<li><b>Home Screen / Control Center:</b> add the Shortcut as an icon or a control.</li>")
                 .append("</ul><p class=note>iOS lets a Shortcut read the clipboard only when you run it, ")
-                .append("so there is always one tap on the iPhone. The first time, iOS asks for permission to paste: ")
-                .append("choose <b>Allow</b>. You can make that permanent in the Shortcut's settings (ⓘ → Privacy).</p></div>")
+                .append("so there is always one tap on the iPhone. If iOS asks to paste each time: ")
+                .append("<b>Settings → Apps → Shortcuts → Paste from Other Apps → Allow</b>.</p></div>")
                 .append("</body></html>");
         return b.toString();
     }
