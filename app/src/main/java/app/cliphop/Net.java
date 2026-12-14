@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/** Finds the Tab's address on the local network, for the iPhone to send to. */
+/** Finds this device's address on the local network, for the iPhone to send to. */
 final class Net {
     private Net() { }
 

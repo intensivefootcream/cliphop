@@ -24,7 +24,7 @@ import java.util.List;
  * "Anywhere" mode. The iPhone Shortcut puts the clip as a file into the user's own
  * Dropbox app folder (Apps/ClipHop). This class signs in to that same Dropbox, waits for
  * new files with Dropbox's long-poll endpoint, copies each one to the clipboard and
- * deletes it. Traffic goes straight between this tablet and Dropbox: no other server.
+ * deletes it. Traffic goes straight between this device and Dropbox: no other server.
  */
 final class Dropbox {
     static final String REDIRECT = "http://localhost:" + Prefs.PORT + "/dropbox";
@@ -162,7 +162,7 @@ final class Dropbox {
                 try {
                     String cursor = Prefs.str(c, "dbx_cursor");
                     if (cursor == null) {
-                        cursor = scan(null); // pick up anything sent while the Tab was off
+                        cursor = scan(null); // pick up anything sent while this device was off
                     }
                     setStatus(c, c.getString(R.string.dbx_watching));
                     failures = 0;

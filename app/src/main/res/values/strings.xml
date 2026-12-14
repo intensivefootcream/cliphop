@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">ClipHop</string>
-    <string name="tagline">Your iPhone clipboard, on this tablet</string>
+    <string name="tagline">Your iPhone clipboard, on Android</string>
     <string name="tile_label">ClipHop</string>
     <string name="tile_on">Ready</string>
     <string name="on">On</string>
@@ -22,7 +22,7 @@
 
     <string name="modes_header">HOW CLIPS ARRIVE</string>
     <string name="mode_wifi">Same Wi-Fi</string>
-    <string name="mode_wifi_why">Instant. The iPhone sends straight to this tablet. No account needed.</string>
+    <string name="mode_wifi_why">Instant. The iPhone sends straight to this device. No account needed.</string>
     <string name="mode_cloud">Anywhere, through your Dropbox</string>
     <string name="mode_cloud_why">Works on any network. Clips pass through a folder in your own Dropbox and are deleted right after.</string>
     <string name="connect_dropbox">Connect Dropbox</string>
@@ -53,7 +53,7 @@
     <string name="perm_notif">Notifications</string>
     <string name="perm_notif_why">Shows each clip as it arrives, with a Copy again button</string>
     <string name="perm_battery">Ignore battery optimisation</string>
-    <string name="perm_battery_why">Stops Samsung from putting ClipHop to sleep</string>
+    <string name="perm_battery_why">Stops Android from putting ClipHop to sleep</string>
     <string name="add_tile">Quick Settings tile</string>
     <string name="add_tile_why">Add the “ClipHop” on/off button to your swipe-down panel</string>
     <string name="tile_added">Tile added. Swipe down to use it.</string>
@@ -68,7 +68,7 @@
     <string name="notif_clip_tap">From iPhone (%1$s): tap Copy again</string>
     <string name="source_wifi">Wi-Fi</string>
     <string name="source_dropbox">Dropbox</string>
-    <string name="server_port_busy">Port %1$d is busy. Restart the tablet or turn ClipHop off and on.</string>
+    <string name="server_port_busy">Port %1$d is busy. Restart the device or turn ClipHop off and on.</string>
 
-    <string name="footer">No ClipHop server exists. Clips go from your iPhone to this tablet, directly or through your own Dropbox. No ads, no analytics.</string>
+    <string name="footer">No ClipHop server exists. Clips go from your iPhone to this device, directly or through your own Dropbox. No ads, no analytics.</string>
 </resources>

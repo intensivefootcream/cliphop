@@ -103,7 +103,7 @@ public class MainActivity extends Activity {
         root.setPadding(pad, pad, pad, pad);
         scroll.addView(root);
 
-        // Keep the content a comfortable width on the big tablet / DeX window.
+        // Keep the content a comfortable width on a big tablet / DeX window.
         LinearLayout column = new LinearLayout(this);
         column.setOrientation(LinearLayout.VERTICAL);
         LinearLayout.LayoutParams colLp = new LinearLayout.LayoutParams(
@@ -276,7 +276,7 @@ public class MainActivity extends Activity {
         dbxState.setText(linked ? getString(R.string.dbx_linked) : getString(R.string.dbx_not_linked));
         dbxButton.setText(linked ? R.string.disconnect : R.string.connect_dropbox);
 
-        // QR code to the setup page served by this tablet
+        // QR code to the setup page served by this device
         boolean pageUp = on && wifi && LocalServer.isRunning() && !"?".equals(ip);
         String url = "http://" + ip + ":" + Prefs.PORT + "/setup?t=" + Prefs.token(this);
         if (pageUp) {

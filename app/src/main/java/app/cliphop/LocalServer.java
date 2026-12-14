@@ -21,7 +21,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * A tiny HTTP server on port 8765. It runs only on this tablet and only answers on the
+ * A tiny HTTP server on port 8765. It runs only on this device and only answers on the
  * local network: the iPhone Shortcut posts the clipboard to /clip, and the Dropbox
  * sign-in comes back to http://localhost:8765/dropbox.
  */
@@ -39,7 +39,7 @@ final class LocalServer {
     private volatile String error;
     private ServerSocket socket;
 
-    /** Starts the server if it isn't running. lan=false means: answer this tablet only. */
+    /** Starts the server if it isn't running. lan=false means: answer this device only. */
     static synchronized LocalServer ensure(Context c, boolean lan) {
         if (instance == null || !instance.running) {
             instance = new LocalServer(c.getApplicationContext());
@@ -126,7 +126,7 @@ final class LocalServer {
             }
 
             if (!local && !lanAllowed) {
-                send(out, 403, "text/plain", "ClipHop: Wi-Fi mode is off on the Tab.");
+                send(out, 403, "text/plain", "ClipHop: Wi-Fi mode is off on your Android device.");
                 return;
             }
 
@@ -141,7 +141,7 @@ final class LocalServer {
             if (path.equals("/clip") && method.equals("POST")) {
                 if (!tokenOk(headers, uri)) {
                     Thread.sleep(600); // slows down guessing
-                    send(out, 401, "text/plain", "ClipHop: wrong pairing code. Open ClipHop on the Tab → Set up iPhone.");
+                    send(out, 401, "text/plain", "ClipHop: wrong pairing code. Scan the QR code in ClipHop on your Android device again.");
                     return;
                 }
                 String text = Clips.fromBody(body, headers.get("content-type"));
@@ -150,7 +150,7 @@ final class LocalServer {
                     return;
                 }
                 Clips.deliver(app, text, app.getString(R.string.source_wifi));
-                send(out, 200, "text/plain; charset=utf-8", "✅ On your Tab's clipboard");
+                send(out, 200, "text/plain; charset=utf-8", "✅ On your Android clipboard");
             } else if (path.equals("/setup") && method.equals("GET")) {
                 if (!tokenOk(headers, uri)) {
                     send(out, 401, "text/html; charset=utf-8", SetupPage.locked());
@@ -163,7 +163,7 @@ final class LocalServer {
                         uri.getQueryParameter("state"), uri.getQueryParameter("error_description"));
                 send(out, 200, "text/html; charset=utf-8", SetupPage.message(result));
             } else if (path.equals("/") && method.equals("GET")) {
-                send(out, 200, "text/html; charset=utf-8", SetupPage.message("ClipHop is running on this tablet."));
+                send(out, 200, "text/html; charset=utf-8", SetupPage.message("ClipHop is running on this device."));
             } else if (path.equals("/favicon.ico")) {
                 send(out, 404, "text/plain", "");
             } else {

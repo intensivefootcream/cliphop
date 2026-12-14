@@ -20,7 +20,7 @@ import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 
-/** Turns whatever the iPhone sent into text and puts it on the Tab's clipboard. */
+/** Turns whatever the iPhone sent into text and puts it on the Android clipboard. */
 final class Clips {
     static final String ACTION_CHANGED = "app.cliphop.CHANGED";
     static final String CHANNEL_CLIPS = "clips";

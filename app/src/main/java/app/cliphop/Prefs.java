@@ -12,7 +12,7 @@ import java.security.SecureRandom;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Everything ClipHop remembers, kept only on this tablet. */
+/** Everything ClipHop remembers, kept only on this device. */
 final class Prefs {
     static final int PORT = 8765;
     static final int HISTORY_MAX = 25;

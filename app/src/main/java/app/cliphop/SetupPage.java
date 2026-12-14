@@ -4,8 +4,8 @@ import android.content.Context;
 import android.text.TextUtils;
 
 /**
- * The page the iPhone opens after scanning the QR code on the Tab. It is served by the
- * Tab itself over the local network and shows the exact values to put in the Shortcut,
+ * The page the iPhone opens after scanning the QR code on the Android device. It is served by
+ * that device itself over the local network and shows the exact values to put in the Shortcut,
  * each with a Copy button.
  */
 final class SetupPage {
@@ -42,8 +42,8 @@ final class SetupPage {
     }
 
     static String locked() {
-        return message("This setup page needs the code from the QR on your Tab. "
-                + "Open ClipHop on the Tab, tap “Set up iPhone” and scan the QR code again.");
+        return message("This setup page needs the code from the QR in ClipHop on your Android device. "
+                + "Open ClipHop there and scan the QR code again.");
     }
 
     static String html(Context c, String hostHeader) {
@@ -57,8 +57,8 @@ final class SetupPage {
                 .append("Keep this page open next to it and use the Copy buttons.</p>");
 
         // ---- Wi-Fi ----
-        b.append("<h2>1 · Same Wi-Fi: “Hop to Tab”</h2><div class=card><ol>")
-                .append("<li>Open <b>Shortcuts</b>, tap <b>+</b>, and name it <b>Hop to Tab</b>.</li>")
+        b.append("<h2>1 · Same Wi-Fi: “Hop to Android”</h2><div class=card><ol>")
+                .append("<li>Open <b>Shortcuts</b>, tap <b>+</b>, and name it <b>Hop to Android</b>.</li>")
                 .append("<li>Add the action <b class=a>Get Clipboard</b>.</li>")
                 .append("<li>Add <b class=a>Get Contents of URL</b> and paste this as the URL:")
                 .append(field("u", clipUrl)).append("</li>")
@@ -68,7 +68,7 @@ final class SetupPage {
                 .append("</li>")
                 .append("<li>Set <b>Request Body</b> to <b>JSON</b>. Tap <b>Add new field</b> → <b>Text</b>. ")
                 .append("Key: <b>text</b>. For the value, tap it and choose the <b>Clipboard</b> variable.</li>")
-                .append("<li>Optional: add <b class=a>Show Notification</b> with <b>Contents of URL</b> to see “✅ On your Tab's clipboard”.</li>")
+                .append("<li>Optional: add <b class=a>Show Notification</b> with <b>Contents of URL</b> to see “✅ On your Android clipboard”.</li>")
                 .append("<li>Run it once. When iOS asks to <b>find devices on your local network</b>, tap <b>Allow</b>.</li>")
                 .append("</ol></div>");
 
@@ -76,10 +76,10 @@ final class SetupPage {
         b.append("<h2>2 · Anywhere: “Hop via Dropbox”</h2>");
         String refresh = Prefs.str(c, "dbx_refresh");
         if (refresh == null) {
-            b.append("<div class=card>Connect Dropbox in ClipHop on the Tab first, then reload this page.</div>");
+            b.append("<div class=card>Connect Dropbox in ClipHop on your Android device first, then reload this page.</div>");
         } else {
             b.append("<p class=note>This sends the clip to the <b>Apps/ClipHop</b> folder in your own Dropbox. ")
-                    .append("The Tab picks it up and deletes it. The code below only opens that one folder.</p>")
+                    .append("Your Android device picks it up and deletes it. The code below only opens that one folder.</p>")
                     .append("<div class=card><ol>")
                     .append("<li>New Shortcut, name it <b>Hop via Dropbox</b>.</li>")
                     .append("<li>Add <b class=a>Get Contents of URL</b>. URL:")
@@ -101,7 +101,7 @@ final class SetupPage {
                     .append(field("da", "{\"path\":\"/clip.txt\",\"mode\":\"add\",\"autorename\":true}"))
                     .append("<b>Content-Type</b>").append(field("ct", "application/octet-stream"))
                     .append("Request Body <b>File</b>, and choose the <b>Clipboard</b> variable.</li>")
-                    .append("<li>Optional: add <b class=a>Show Notification</b> “Sent to Tab”.</li>")
+                    .append("<li>Optional: add <b class=a>Show Notification</b> “Sent to Android”.</li>")
                     .append("</ol></div>");
         }
 
