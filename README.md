@@ -85,10 +85,11 @@ There is no ClipHop server. Your Android device is the receiver, and in Anywhere
 
 ### On the iPhone (one time, about 5 minutes)
 
-1. Make sure the iPhone is on the **same Wi-Fi** as the Android device.
-2. Open the **Camera** and point it at the QR code in ClipHop on the Android device. Tap the link.
-3. A page opens with the steps and your own values. Build **Hop to Android** (Wi-Fi) in the **Shortcuts** app, and **Hop via Dropbox** (Anywhere) if you connected Dropbox. Use the **Copy** buttons.
-4. Make it one tap: **Settings → Accessibility → Touch → Back Tap → Double Tap →** your Shortcut, or put it on the **Action button**, Home Screen or Control Center.
+1. Open the **Camera** and point it at the QR code in ClipHop on your Android device. Tap the link. This works on **any network**.
+2. A page opens with the steps and your own values. Build **Hop to Android** (Wi-Fi) in the **Shortcuts** app, and **Hop via Dropbox** (Anywhere) if you connected Dropbox. Use the **Copy** buttons.
+3. Make it one tap: **Settings → Accessibility → Touch → Back Tap → Double Tap →** your Shortcut, or put it on the **Action button**, Home Screen or Control Center.
+
+> 🔒 The setup page is a static page on GitHub Pages ([`docs/setup`](docs/setup/index.html)). Your codes travel in the link **after the `#`**, which browsers never send to any server, so GitHub only ever serves the empty page. Can't scan? Use **Share setup link** in the app and send it to yourself. On the same Wi-Fi, the app also serves the same page itself, with no internet needed.
 
 <details>
 <summary><b>The two Shortcuts, written out</b></summary>
@@ -200,6 +201,9 @@ Every push to `main` is also built by GitHub Actions. The APK appears under **Ac
 | `CLIPHOP_KEYSTORE_BASE64` | *(GitHub secret)* the keystore file, base64-encoded |
 | `CLIPHOP_DROPBOX_APP_KEY` | Optional; overrides `cliphopDropboxAppKey` in `gradle.properties` |
 | `CLIPHOP_UNSIGNED=1` | Builds an unsigned APK, to sign afterwards with `apksigner` |
+| `cliphopSetupPage` | *(gradle property)* URL of your own copy of the setup page, if you fork |
+
+The iPhone setup page in [`docs/setup/index.html`](docs/setup/index.html) is served by GitHub Pages: **Settings → Pages → Deploy from a branch → `main` / `/docs`**.
 
 ### How the code is organised
 
@@ -209,7 +213,8 @@ Every push to `main` is also built by GitHub Actions. The APK appears under **Ac
 | [`LocalServer.java`](app/src/main/java/app/cliphop/LocalServer.java) | Tiny HTTP server on port 8765: `/clip`, `/setup` and the Dropbox sign-in return |
 | [`Dropbox.java`](app/src/main/java/app/cliphop/Dropbox.java) | Dropbox sign-in (OAuth with PKCE, no secret), long-poll watcher, download and delete |
 | [`Clips.java`](app/src/main/java/app/cliphop/Clips.java) | Decodes what the iPhone sent and puts it on the clipboard, with a notification |
-| [`SetupPage.java`](app/src/main/java/app/cliphop/SetupPage.java) | The iPhone setup page with your values and Copy buttons |
+| [`SetupPage.java`](app/src/main/java/app/cliphop/SetupPage.java) | Builds the setup link for the QR code, and serves the same page locally on Wi-Fi |
+| [`docs/setup/index.html`](docs/setup/index.html) | The iPhone setup page (static, reads your codes from the link's `#` part) |
 | [`MainActivity.java`](app/src/main/java/app/cliphop/MainActivity.java) | Main screen: on/off, modes, QR code, recent clips, setup checklist |
 | [`HopTileService.java`](app/src/main/java/app/cliphop/HopTileService.java) | The Quick Settings tile |
 | [`io/nayuki/qrcodegen`](app/src/main/java/io/nayuki/qrcodegen) | QR code generator by Project Nayuki (MIT), included as source |

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<title>ClipHop setup</title>
+<!--
+  ClipHop iPhone setup page.
+  The Android app opens this page with your values after the "#" in the link, for example
+  .../setup/#h=192.168.1.23:8765&t=PAIRINGCODE&k=APPKEY&r=REFRESHTOKEN
+  Browsers never send the part after "#" to any server, so GitHub only serves this static
+  file and never sees your codes. Everything below runs on your iPhone. No external scripts.
+-->
+<style>
+:root{--ink:#172B3A;--mint:#1FA68C;--card:rgba(127,127,127,.10)}
+body{font:17px/1.45 -apple-system,system-ui,sans-serif;margin:0 auto;padding:20px;max-width:640px}
+h1{font-size:26px;margin:.2em 0}h2{font-size:20px;margin:1.6em 0 .4em;color:var(--mint)}
+.card{background:var(--card);border-radius:16px;padding:14px 16px;margin:10px 0}
+ol{padding-left:1.3em}li{margin:.45em 0}
+.v{display:flex;gap:8px;align-items:center;margin:6px 0}
+.v input{flex:1;min-width:0;font:15px ui-monospace,Menlo,monospace;padding:10px;border-radius:10px;border:1px solid rgba(127,127,127,.4);background:transparent;color:inherit}
+button{font:600 15px -apple-system,system-ui;padding:10px 14px;border:0;border-radius:10px;background:var(--mint);color:#fff}
+b.a{background:rgba(31,166,140,.15);padding:1px 6px;border-radius:6px}
+.note{opacity:.75;font-size:15px}
+.lock{font-size:14px;opacity:.8;background:rgba(31,166,140,.12);border-radius:12px;padding:10px 12px}
+</style>
+</head>
+<body>
+<h1>📋 Set up ClipHop on your iPhone</h1>
+<div id="app"><p class="card">Open this page by scanning the QR code in the ClipHop app on your Android device. The link carries your personal codes.</p></div>
+
+<script>
+(function () {
+  var p = {};
+  location.hash.replace(/^#/, '').split('&').forEach(function (kv) {
+    var i = kv.indexOf('=');
+    if (i > 0) p[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' '));
+  });
+  if (!p.t && !p.r) return; // opened without codes: keep the hint above
+
+  var n = 0;
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function field(v) {
+    var id = 'f' + (n++);
+    return '<div class="v"><input id="' + id + '" readonly value="' + esc(v) + '">' +
+      '<button data-for="' + id + '">Copy</button></div>';
+  }
+
+  var h = '';
+  h += '<p class="note">Build each Shortcut once in the <b>Shortcuts</b> app. Keep this page open next to it and use the Copy buttons.</p>';
+  h += '<p class="lock">🔒 Your codes are only in this link, after the <b>#</b>. Browsers never send that part to a server, so they stay on your iPhone.</p>';
+
+  if (p.t && p.h) {
+    h += '<h2>1 · Same Wi-Fi: “Hop to Android”</h2><div class="card"><ol>' +
+      '<li>Open <b>Shortcuts</b>, tap <b>+</b>, and name it <b>Hop to Android</b>.</li>' +
+      '<li>Add the action <b class="a">Get Clipboard</b>.</li>' +
+      '<li>Add <b class="a">Get Contents of URL</b> and paste this as the URL:' + field('http://' + p.h + '/clip') + '</li>' +
+      '<li>Tap the <b>›</b> arrow on that action. Set <b>Method</b> to <b>POST</b>.</li>' +
+      '<li>Under <b>Headers</b>, tap <b>Add new header</b>. Key:' + field('X-ClipHop-Token') + 'Value:' + field(p.t) + '</li>' +
+      '<li>Set <b>Request Body</b> to <b>JSON</b>. Tap <b>Add new field</b> → <b>Text</b>. Key: <b>text</b>. For the value, tap it and choose the <b>Clipboard</b> variable.</li>' +
+      '<li>Optional: add <b class="a">Show Notification</b> with <b>Contents of URL</b> to see “✅ On your Android clipboard”.</li>' +
+      '<li>Run it once <b>while on the same Wi-Fi as your Android device</b>. When iOS asks to <b>find devices on your local network</b>, tap <b>Allow</b>.</li>' +
+      '</ol></div>';
+  }
+
+  h += '<h2>' + (p.t && p.h ? '2' : '1') + ' · Anywhere: “Hop via Dropbox”</h2>';
+  if (!p.r || !p.k) {
+    h += '<div class="card">Connect Dropbox in ClipHop on your Android device first, then scan the new QR code.</div>';
+  } else {
+    h += '<p class="note">This sends the clip to the <b>Apps/ClipHop</b> folder in your own Dropbox. Your Android device picks it up and deletes it. The code below only opens that one folder.</p>' +
+      '<div class="card"><ol>' +
+      '<li>New Shortcut, name it <b>Hop via Dropbox</b>.</li>' +
+      '<li>Add <b class="a">Get Contents of URL</b>. URL:' + field('https://api.dropboxapi.com/oauth2/token') +
+      'Method <b>POST</b>, Request Body <b>Form</b>, with three <b>Text</b> fields:' +
+      '<br><b>grant_type</b>' + field('refresh_token') +
+      '<b>refresh_token</b>' + field(p.r) +
+      '<b>client_id</b>' + field(p.k) + '</li>' +
+      '<li>Add <b class="a">Get Dictionary Value</b>: get <b>Value</b> for key ' + field('access_token') + ' in <b>Contents of URL</b>.</li>' +
+      '<li>Add <b class="a">Get Clipboard</b>.</li>' +
+      '<li>Add another <b class="a">Get Contents of URL</b>. URL:' + field('https://content.dropboxapi.com/2/files/upload') +
+      'Method <b>POST</b>. Add three headers:' +
+      '<br><b>Authorization</b>: type <code>Bearer </code> (with a space), then insert the <b>Dictionary Value</b> variable.' +
+      '<br><b>Dropbox-API-Arg</b>' + field('{"path":"/clip.txt","mode":"add","autorename":true}') +
+      '<b>Content-Type</b>' + field('application/octet-stream') +
+      'Request Body <b>File</b>, and choose the <b>Clipboard</b> variable.</li>' +
+      '<li>Optional: add <b class="a">Show Notification</b> “Sent to Android”.</li>' +
+      '</ol></div>';
+  }
+
+  h += '<h2>Make it one tap</h2><div class="card"><ul>' +
+    '<li><b>Back Tap:</b> Settings → Accessibility → Touch → Back Tap → Double Tap → your Shortcut.</li>' +
+    '<li><b>Action button</b> (iPhone 15 Pro and later): Settings → Action Button → Shortcut.</li>' +
+    '<li><b>Home Screen / Control Center:</b> add the Shortcut as an icon or a control.</li>' +
+    '</ul><p class="note">iOS lets a Shortcut read the clipboard only when you run it, so there is always one tap on the iPhone. ' +
+    'If iOS asks to paste each time: <b>Settings → Apps → Shortcuts → Paste from Other Apps → Allow</b>.</p></div>';
+
+  var app = document.getElementById('app');
+  app.innerHTML = h;
+  app.addEventListener('click', function (e) {
+    var id = e.target.getAttribute && e.target.getAttribute('data-for');
+    if (!id) return;
+    var btn = e.target, input = document.getElementById(id);
+    function done(ok) {
+      btn.textContent = ok ? 'Copied ✓' : 'Select & copy';
+      setTimeout(function () { btn.textContent = 'Copy'; }, 1800);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(input.value).then(function () { done(true); }, function () { done(false); });
+    } else {
+      input.focus(); input.select(); input.setSelectionRange(0, 99999);
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (x) {}
+      done(ok);
+    }
+  });
+})();
+</script>
+</body>
+</html>

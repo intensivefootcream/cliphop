@@ -61,7 +61,7 @@ public class MainActivity extends Activity {
     };
 
     private TextView status, sub, dbxState, setupHint, setupUrl;
-    private Button toggle, dbxButton;
+    private Button toggle, dbxButton, shareLink;
     private Switch wifiSwitch, cloudSwitch;
     private ImageView qr;
     private LinearLayout history;
@@ -194,7 +194,7 @@ public class MainActivity extends Activity {
         qrCard.setBackground(rounded(0x14888888, dp(16)));
         qr = new ImageView(this);
         qr.setBackgroundColor(Color.WHITE);
-        qrCard.addView(qr, new LinearLayout.LayoutParams(dp(220), dp(220)));
+        qrCard.addView(qr, new LinearLayout.LayoutParams(dp(260), dp(260)));
         setupHint = text("", 15, false);
         setupHint.setGravity(Gravity.CENTER);
         qrCard.addView(setupHint, lp(0, dp(12)));
@@ -204,6 +204,11 @@ public class MainActivity extends Activity {
         setupUrl.setTypeface(Typeface.MONOSPACE);
         setupUrl.setAlpha(0.7f);
         qrCard.addView(setupUrl, lp(0, dp(6)));
+        shareLink = new Button(this);
+        shareLink.setAllCaps(false);
+        shareLink.setText(R.string.share_link);
+        shareLink.setOnClickListener(v -> shareSetupLink());
+        qrCard.addView(shareLink, lpWrap(dp(10)));
         Button newCode = new Button(this);
         newCode.setAllCaps(false);
         newCode.setText(R.string.new_code);
@@ -276,24 +281,26 @@ public class MainActivity extends Activity {
         dbxState.setText(linked ? getString(R.string.dbx_linked) : getString(R.string.dbx_not_linked));
         dbxButton.setText(linked ? R.string.disconnect : R.string.connect_dropbox);
 
-        // QR code to the setup page served by this device
-        boolean pageUp = on && wifi && LocalServer.isRunning() && !"?".equals(ip);
-        String url = "http://" + ip + ":" + Prefs.PORT + "/setup?t=" + Prefs.token(this);
-        if (pageUp) {
+        // QR code to the iPhone setup page (works on any network, codes stay after the "#")
+        String url = SetupPage.onlineLink(this);
+        if (url != null) {
             if (!url.equals(qrFor)) {
                 qr.setImageBitmap(qrBitmap(url));
                 qrFor = url;
             }
             qr.setAlpha(1f);
             setupHint.setText(R.string.setup_scan);
-            setupUrl.setText(url);
+            shareLink.setVisibility(View.VISIBLE);
         } else {
             qr.setImageBitmap(null);
             qrFor = null;
             qr.setAlpha(0.2f);
-            setupHint.setText(R.string.setup_needs_wifi);
-            setupUrl.setText("");
+            setupHint.setText(R.string.setup_needs_mode);
+            shareLink.setVisibility(View.GONE);
         }
+        setupUrl.setText(on && wifi && LocalServer.isRunning() && !"?".equals(ip)
+                ? getString(R.string.setup_local, "http://" + ip + ":" + Prefs.PORT + "/setup?t=" + Prefs.token(this))
+                : "");
 
         renderHistory();
 
@@ -366,6 +373,14 @@ public class MainActivity extends Activity {
         } catch (Exception e) {
             Toast.makeText(this, R.string.no_browser, Toast.LENGTH_LONG).show();
         }
+    }
+
+    private void shareSetupLink() {
+        String url = SetupPage.onlineLink(this);
+        if (url == null) return;
+        Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, url);
+        startActivity(Intent.createChooser(send, getString(R.string.share_link)));
+        Toast.makeText(this, R.string.share_link_warn, Toast.LENGTH_LONG).show();
     }
 
     private void askAppKey(boolean thenConnect) {

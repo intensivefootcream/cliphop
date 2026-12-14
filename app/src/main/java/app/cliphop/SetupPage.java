@@ -116,6 +116,33 @@ final class SetupPage {
         return b.toString();
     }
 
+    /**
+     * Link to the static setup page on GitHub Pages, with this device's values after the "#".
+     * Browsers never send the "#" part to a server, so the page works on any network
+     * without anyone else seeing the codes. Returns null when there is nothing to set up yet.
+     */
+    static String onlineLink(Context c) {
+        StringBuilder b = new StringBuilder(BuildConfig.SETUP_PAGE_URL).append("#v=1");
+        String ip = Net.bestAddress(c);
+        boolean wifi = Prefs.wifiMode(c) && !"?".equals(ip);
+        String refresh = Prefs.str(c, "dbx_refresh");
+        if (!wifi && refresh == null) return null;
+        if (wifi) b.append("&h=").append(enc(ip + ":" + Prefs.PORT));
+        b.append("&t=").append(enc(Prefs.token(c)));
+        if (refresh != null) {
+            b.append("&k=").append(enc(Prefs.appKey(c))).append("&r=").append(enc(refresh));
+        }
+        return b.toString();
+    }
+
+    private static String enc(String s) {
+        try {
+            return java.net.URLEncoder.encode(s, "UTF-8").replace("+", "%20");
+        } catch (Exception e) {
+            return s;
+        }
+    }
+
     private static int fieldCount;
 
     private static String field(String id, String value) {

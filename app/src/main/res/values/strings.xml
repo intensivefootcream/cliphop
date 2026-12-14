@@ -41,8 +41,11 @@
     <string name="own_key_why">Optional. Paste the App key of a Dropbox app you created yourself (App folder access). Leave empty to use ClipHop’s.</string>
 
     <string name="iphone_header">SET UP YOUR IPHONE</string>
-    <string name="setup_scan">Scan with the iPhone camera, on the same Wi-Fi. It opens a page with the exact Shortcut steps and Copy buttons.</string>
-    <string name="setup_needs_wifi">Turn ClipHop on with “Same Wi-Fi” to show the setup QR code. You only need it once, at home.</string>
+    <string name="setup_scan">Scan with the iPhone camera. A page opens with your exact Shortcut steps and Copy buttons. Works on any network: your codes stay inside the link and are never sent to a server.</string>
+    <string name="setup_needs_mode">Switch on “Same Wi-Fi” or connect Dropbox above to get the setup QR code.</string>
+    <string name="setup_local">No internet on the iPhone? On the same Wi-Fi you can also open %1$s</string>
+    <string name="share_link">Share setup link</string>
+    <string name="share_link_warn">The link contains your codes. Only send it to yourself.</string>
     <string name="new_code">New pairing code</string>
     <string name="new_code_msg">Makes a new secret for the Wi-Fi Shortcut. Your current Shortcut will stop working until you paste the new code into it.</string>
 

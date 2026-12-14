@@ -10,6 +10,9 @@ def ksPass = System.getenv('CLIPHOP_KEYSTORE_PASSWORD')
 def hasReleaseKey = file(ksFile).exists() && ksPass != null
 
 // Your Dropbox app key (not a secret). Each user can also paste their own in the app.
+// The static iPhone setup page (docs/setup on GitHub Pages). Your codes travel after the "#".
+def setupPage = project.findProperty('cliphopSetupPage') ?: 'https://intensivefootcream.github.io/cliphop/setup/'
+
 def dropboxKey = System.getenv('CLIPHOP_DROPBOX_APP_KEY') ?: (project.findProperty('cliphopDropboxAppKey') ?: '')
 
 android {
@@ -20,9 +23,10 @@ android {
         applicationId 'app.cliphop'
         minSdk 29
         targetSdk 35
-        versionCode 1
-        versionName '1.0'
+        versionCode 2
+        versionName '1.1'
         buildConfigField 'String', 'DROPBOX_APP_KEY', "\"${dropboxKey}\""
+        buildConfigField 'String', 'SETUP_PAGE_URL', "\"${setupPage}\""
     }
 
     buildFeatures {
