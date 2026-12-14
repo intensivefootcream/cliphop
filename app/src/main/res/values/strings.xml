@@ -41,13 +41,17 @@
     <string name="own_key_why">Optional. Paste the App key of a Dropbox app you created yourself (App folder access). Leave empty to use ClipHop’s.</string>
 
     <string name="iphone_header">SET UP YOUR IPHONE</string>
-    <string name="setup_scan">Scan with the iPhone camera. A page opens with your exact Shortcut steps and Copy buttons. Works on any network: your codes stay inside the link and are never sent to a server.</string>
-    <string name="setup_needs_mode">Switch on “Same Wi-Fi” or connect Dropbox above to get the setup QR code.</string>
-    <string name="setup_local">No internet on the iPhone? On the same Wi-Fi you can also open %1$s</string>
-    <string name="share_link">Share setup link</string>
-    <string name="share_link_warn">The link contains your codes. Only send it to yourself.</string>
+    <string name="step1_tab">① Get the Shortcut</string>
+    <string name="step2_tab">② Pair</string>
+    <string name="step1_title">Scan with the iPhone camera</string>
+    <string name="step1_hint">Tap “Add Shortcut”. That’s it for this step.</string>
+    <string name="step1_hint_guide">The ready-made Shortcut isn’t published yet. This opens the guide to build it once.</string>
+    <string name="step2_title">Run “Hop to Android” on the iPhone</string>
+    <string name="step2_hint">The first time, it opens the camera. Point it here. Done: from now on, one tap sends your clipboard.</string>
+    <string name="setup_needs_mode">Switch on “Same Wi-Fi” or connect Dropbox above first.</string>
+    <string name="share_shortcut">Share Shortcut link</string>
     <string name="new_code">New pairing code</string>
-    <string name="new_code_msg">Makes a new secret for the Wi-Fi Shortcut. Your current Shortcut will stop working until you paste the new code into it.</string>
+    <string name="new_code_msg">Makes a new pairing code. Your iPhone must pair again: in Files › iCloud Drive › Shortcuts, delete ClipHop.json, then run the Shortcut and scan the new code.</string>
 
     <string name="history_header">RECENT CLIPS</string>
     <string name="history_empty">Nothing yet. Run your Shortcut on the iPhone.</string>

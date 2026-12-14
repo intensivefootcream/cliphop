@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Build the ClipHop Shortcut</title>
+<!--
+  Picture guide for building the shared "Hop to Android" Shortcut once, on an iPhone.
+  The Shortcut holds no personal codes: it pairs by scanning the QR code in the ClipHop app,
+  so one iCloud link works for everybody. No external scripts, no tracking.
+-->
+<style>
+:root{--mint:#1FA68C;--ink:#172B3A;--bg:#F2F2F7;--card:#fff;--text:#1c1c1e;--muted:#6e6e73;--pill:#0A84FF;--line:rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--text:#f2f2f7;--muted:#98989f;--line:rgba(255,255,255,.12)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 -apple-system,system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:27px;margin:4px 0 6px}
+.lead{color:var(--muted);margin:0 0 18px}
+.flow{display:flex;gap:8px;align-items:stretch;margin:0 0 22px}
+.flow div{flex:1;background:var(--card);border-radius:14px;padding:10px;text-align:center;font-size:14px}
+.flow b{display:block;font-size:24px;margin-bottom:2px}
+.step{display:flex;gap:10px;align-items:flex-start;margin:10px 0}
+.num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--mint);color:#fff;font:700 14px/26px system-ui;text-align:center;margin-top:12px}
+.act{flex:1;background:var(--card);border-radius:14px;padding:11px 13px;box-shadow:0 1px 0 var(--line)}
+.act .h{display:flex;align-items:center;gap:9px;font-weight:600}
+.ic{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;font-size:16px;flex:none}
+.find{margin-left:auto;font-weight:400;font-size:12px;color:var(--muted);white-space:nowrap}
+.s{margin:7px 0 0 37px;font-size:15px;color:var(--text)}
+.s .k{color:var(--muted)}
+.p{display:inline-block;background:var(--pill);color:#fff;border-radius:7px;padding:0 7px;font-size:14px;line-height:22px;font-weight:600}
+.c{display:inline-block;background:rgba(127,127,127,.14);border-radius:7px;padding:0 7px;font:14px/22px ui-monospace,Menlo,monospace;word-break:break-all}
+.cp{border:0;background:none;color:var(--mint);font:600 13px system-ui;padding:0 0 0 4px;cursor:pointer}
+.off{color:#FF3B30;font-weight:600}.on{color:#34C759;font-weight:600}
+.branch{border-left:3px solid var(--mint);margin-left:12px;padding-left:12px}
+.branch.o{border-color:#8E8E93}
+.lbl{font:700 13px system-ui;color:var(--muted);letter-spacing:.4px;margin:14px 0 2px 4px}
+.done{background:var(--card);border-radius:14px;padding:14px 16px;margin-top:22px}
+.done ol{margin:6px 0 0;padding-left:20px}.done li{margin:5px 0}
+.foot{color:var(--muted);font-size:13px;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>📋 Build the ClipHop Shortcut</h1>
+<p class="lead">Make it <b>once</b> on an iPhone, share its iCloud link, and everyone else just taps <b>Add Shortcut</b>. It holds no personal codes, because it pairs by scanning the QR code in ClipHop.</p>
+
+<div class="flow">
+  <div><b>📷</b>First run: scans the pairing code</div>
+  <div><b>📋</b>Reads your clipboard</div>
+  <div><b>📤</b>Sends it by Dropbox or Wi-Fi</div>
+</div>
+
+<p class="lead">In <b>Shortcuts</b>, tap <b>+</b>, then add these actions from top to bottom. Use the search bar with the grey word on the right. <span class="p">Blue</span> means a variable: tap the field and pick it.</p>
+
+<div id="steps"></div>
+
+<div class="done">
+  <b>Last: name it and share it</b>
+  <ol>
+    <li>Tap the name at the top, call it <b>Hop to Android</b>, and pick an icon. 📋 on mint looks right.</li>
+    <li>Tap <b>Done</b>. Copy some text, run it, and scan the <b>② Pair</b> code in ClipHop. Run it again: the text appears on Android.</li>
+    <li>Long-press the Shortcut → <b>Share</b> → <b>Copy iCloud Link</b>. Send that link to be put into the app.</li>
+  </ol>
+</div>
+<p class="foot">ClipHop · <a href="https://github.com/intensivefootcream/cliphop">github.com/intensivefootcream/cliphop</a></p>
+</main>
+
+<script>
+(function () {
+  // Each step: [icon, colour, action name, search word, settings lines]. "B:" starts a branch label.
+  var P = function (t) { return '<span class="p">' + t + '</span>'; };
+  var C = function (t) { return '<span class="c">' + t.replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</span><button class="cp" data-v="' + t.replace(/"/g,'&quot;') + '">Copy</button>'; };
+  var OFF = '<span class="off">off</span>', ON = '<span class="on">on</span>';
+  var steps = [
+    ['📁','#1E88E5','Get File from Folder','get file',[
+      '<span class="k">Folder</span> Shortcuts · <span class="k">File Path</span> ' + C('ClipHop.json'),
+      'Tap <b>˅</b>: <span class="k">Error If Not Found</span> ' + OFF]],
+    ['⑂','#8E8E93','If','if',[ P('File') + ' <span class="k">does not have any value</span>']],
+    'B:IF NOT PAIRED YET',
+    ['📷','#FF9500','Scan QR or Barcode','scan qr',[]],
+    ['💾','#1E88E5','Save File','save file',[
+      'Save ' + P('QR/Barcode') + ' to <b>Shortcuts</b>',
+      'Tap <b>˅</b>: <span class="k">Ask Where to Save</span> ' + OFF + ' · <span class="k">Subpath</span> ' + C('ClipHop.json'),
+      '<span class="k">Overwrite If File Exists</span> ' + ON]],
+    ['⚠️','#FFCC00','Show Alert','show alert',[ C('✅ Paired with ClipHop. Copy something and run me again.'), '<span class="k">Show Cancel Button</span> ' + OFF]],
+    ['⛔','#8E8E93','Stop This Shortcut','stop',[]],
+    'E:End If (leave Otherwise empty)',
+    ['📖','#FF3B30','Get Dictionary from Input','get dictionary from',[ '<span class="k">Input</span> ' + P('File') + ' <span class="k">(from step 1)</span>']],
+    ['📋','#5AC8FA','Get Clipboard','get clipboard',[]],
+    ['📝','#FFCC00','Text','text',[ P('Clipboard') + ' <span class="k">(turns copied formatting into plain text)</span>']],
+    ['⑂','#8E8E93','If','if',[ P('Dictionary') + ' → tap it → <span class="k">Get Value for Key</span> ' + C('r'), '<span class="k">has any value</span>']],
+    'B:DROPBOX (works anywhere)',
+    ['🌐','#34C759','Get Contents of URL','get contents',[
+      C('https://api.dropboxapi.com/oauth2/token'),
+      'Tap <b>˅</b>: <span class="k">Method</span> POST · <span class="k">Request Body</span> Form',
+      'Add 3 <b>Text</b> fields:',
+      C('grant_type') + ' = ' + C('refresh_token'),
+      C('refresh_token') + ' = ' + P('Dictionary') + ' <span class="k">key</span> ' + C('r'),
+      C('client_id') + ' = ' + P('Dictionary') + ' <span class="k">key</span> ' + C('k')]],
+    ['📖','#FF3B30','Get Dictionary Value','get dictionary value',[
+      'Get <b>Value</b> for ' + C('access_token') + ' in ' + P('Contents of URL')]],
+    ['🌐','#34C759','Get Contents of URL','get contents',[
+      C('https://content.dropboxapi.com/2/files/upload'),
+      'Tap <b>˅</b>: <span class="k">Method</span> POST. Add 3 headers:',
+      C('Authorization') + ' = <span class="c">Bearer </span> + ' + P('Dictionary Value') + ' <span class="k">(space after Bearer)</span>',
+      C('Dropbox-API-Arg') + ' = ' + C('{"path":"/clip.txt","mode":"add","autorename":true}'),
+      C('Content-Type') + ' = ' + C('application/octet-stream'),
+      '<span class="k">Request Body</span> File = ' + P('Text')]],
+    'O:OTHERWISE: SAME WI-FI',
+    ['🌐','#34C759','Get Contents of URL','get contents',[
+      '<span class="k">URL</span> ' + P('Dictionary') + ' <span class="k">key</span> ' + C('url'),
+      'Tap <b>˅</b>: <span class="k">Method</span> POST. Add 1 header:',
+      C('X-ClipHop-Token') + ' = ' + P('Dictionary') + ' <span class="k">key</span> ' + C('t'),
+      '<span class="k">Request Body</span> JSON → add <b>Text</b> field ' + C('text') + ' = ' + P('Text')]],
+    'E:End If',
+    ['🔔','#FF2D55','Show Notification','show notification',[ C('📋 Sent to Android')]]
+  ];
+
+  var html = '', n = 0, inBranch = null;
+  steps.forEach(function (st) {
+    if (typeof st === 'string') {
+      if (inBranch) { html += '</div>'; inBranch = null; }
+      var kind = st[0], label = st.slice(2);
+      if (kind === 'E') { html += '<div class="lbl">' + label.toUpperCase() + '</div>'; return; }
+      html += '<div class="lbl">' + label + '</div><div class="branch' + (kind === 'O' ? ' o' : '') + '">';
+      inBranch = kind;
+      return;
+    }
+    n++;
+    html += '<div class="step"><div class="num">' + n + '</div><div class="act"><div class="h">' +
+      '<span class="ic" style="background:' + st[1] + '22">' + st[0] + '</span>' + st[2] +
+      '<span class="find">🔎 ' + st[3] + '</span></div>' +
+      st[4].map(function (l) { return '<div class="s">' + l + '</div>'; }).join('') + '</div></div>';
+  });
+  if (inBranch) html += '</div>';
+  var root = document.getElementById('steps');
+  root.innerHTML = html;
+  root.addEventListener('click', function (e) {
+    var v = e.target.getAttribute && e.target.getAttribute('data-v');
+    if (v == null) return;
+    var b = e.target;
+    var ok = function () { b.textContent = 'Copied ✓'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(v).then(ok, function () {});
+    else {
+      var t = document.createElement('textarea'); t.value = v; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); ok(); } catch (x) {}
+      t.remove();
+    }
+  });
+})();
+</script>
+</body>
+</html>

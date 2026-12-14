@@ -141,7 +141,7 @@ final class LocalServer {
             if (path.equals("/clip") && method.equals("POST")) {
                 if (!tokenOk(headers, uri)) {
                     Thread.sleep(600); // slows down guessing
-                    send(out, 401, "text/plain", "ClipHop: wrong pairing code. Scan the QR code in ClipHop on your Android device again.");
+                    send(out, 401, "text/plain", "❌ ClipHop: the pairing code changed. In Files › iCloud Drive › Shortcuts, delete ClipHop.json, then run the Shortcut again to pair.");
                     return;
                 }
                 String text = Clips.fromBody(body, headers.get("content-type"));
@@ -151,12 +151,6 @@ final class LocalServer {
                 }
                 Clips.deliver(app, text, app.getString(R.string.source_wifi));
                 send(out, 200, "text/plain; charset=utf-8", "✅ On your Android clipboard");
-            } else if (path.equals("/setup") && method.equals("GET")) {
-                if (!tokenOk(headers, uri)) {
-                    send(out, 401, "text/html; charset=utf-8", SetupPage.locked());
-                    return;
-                }
-                send(out, 200, "text/html; charset=utf-8", SetupPage.html(app, headers.get("host")));
             } else if (path.equals("/dropbox") && method.equals("GET")) {
                 if (!local) { send(out, 403, "text/plain", "Forbidden"); return; }
                 String result = Dropbox.handleCallback(app, uri.getQueryParameter("code"),

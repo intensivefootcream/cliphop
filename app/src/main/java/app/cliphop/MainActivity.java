@@ -60,8 +60,9 @@ public class MainActivity extends Activity {
         @Override public void onReceive(Context c, Intent i) { refresh(); }
     };
 
-    private TextView status, sub, dbxState, setupHint, setupUrl;
-    private Button toggle, dbxButton, shareLink;
+    private TextView status, sub, dbxState, setupHint, stepTitle;
+    private Button toggle, dbxButton, shareLink, newCode, stepBtn1, stepBtn2;
+    private int step = 1;
     private Switch wifiSwitch, cloudSwitch;
     private ImageView qr;
     private LinearLayout history;
@@ -185,36 +186,37 @@ public class MainActivity extends Activity {
         dbxRow.addView(dbxButton);
         column.addView(dbxRow, lp(dp(14), dp(4)));
 
-        // iPhone setup
+        // iPhone setup in two steps: ① get the Shortcut, ② pair it by scanning a code
         column.addView(section(getString(R.string.iphone_header)));
+        LinearLayout tabs = new LinearLayout(this);
+        stepBtn1 = stepButton(tabs, R.string.step1_tab, 1);
+        stepBtn2 = stepButton(tabs, R.string.step2_tab, 2);
+        column.addView(tabs, lp(0, 0));
         LinearLayout qrCard = new LinearLayout(this);
         qrCard.setOrientation(LinearLayout.VERTICAL);
         qrCard.setGravity(Gravity.CENTER_HORIZONTAL);
-        qrCard.setPadding(dp(16), dp(16), dp(16), dp(16));
+        qrCard.setPadding(dp(16), dp(18), dp(16), dp(18));
         qrCard.setBackground(rounded(0x14888888, dp(16)));
+        stepTitle = text("", 18, true);
+        stepTitle.setGravity(Gravity.CENTER);
+        qrCard.addView(stepTitle, lp(0, 0));
         qr = new ImageView(this);
         qr.setBackgroundColor(Color.WHITE);
-        qrCard.addView(qr, new LinearLayout.LayoutParams(dp(260), dp(260)));
+        qrCard.addView(qr, lpSize(dp(260), dp(14)));
         setupHint = text("", 15, false);
         setupHint.setGravity(Gravity.CENTER);
-        qrCard.addView(setupHint, lp(0, dp(12)));
-        setupUrl = text("", 13, false);
-        setupUrl.setGravity(Gravity.CENTER);
-        setupUrl.setTextIsSelectable(true);
-        setupUrl.setTypeface(Typeface.MONOSPACE);
-        setupUrl.setAlpha(0.7f);
-        qrCard.addView(setupUrl, lp(0, dp(6)));
+        qrCard.addView(setupHint, lp(0, dp(14)));
         shareLink = new Button(this);
         shareLink.setAllCaps(false);
-        shareLink.setText(R.string.share_link);
-        shareLink.setOnClickListener(v -> shareSetupLink());
+        shareLink.setText(R.string.share_shortcut);
+        shareLink.setOnClickListener(v -> shareShortcutLink());
         qrCard.addView(shareLink, lpWrap(dp(10)));
-        Button newCode = new Button(this);
+        newCode = new Button(this);
         newCode.setAllCaps(false);
         newCode.setText(R.string.new_code);
         newCode.setOnClickListener(v -> confirmNewCode());
-        qrCard.addView(newCode, lpWrap(dp(8)));
-        column.addView(qrCard, lp(0, 0));
+        qrCard.addView(newCode, lpWrap(dp(10)));
+        column.addView(qrCard, lp(0, dp(8)));
 
         // Recent clips
         LinearLayout histHead = new LinearLayout(this);
@@ -281,26 +283,35 @@ public class MainActivity extends Activity {
         dbxState.setText(linked ? getString(R.string.dbx_linked) : getString(R.string.dbx_not_linked));
         dbxButton.setText(linked ? R.string.disconnect : R.string.connect_dropbox);
 
-        // QR code to the iPhone setup page (works on any network, codes stay after the "#")
-        String url = SetupPage.onlineLink(this);
-        if (url != null) {
-            if (!url.equals(qrFor)) {
-                qr.setImageBitmap(qrBitmap(url));
-                qrFor = url;
+        // iPhone setup
+        boolean realLink = !BuildConfig.SHORTCUT_URL.isEmpty();
+        String payload;
+        styleStep(stepBtn1, step == 1);
+        styleStep(stepBtn2, step == 2);
+        if (step == 1) {
+            payload = realLink ? BuildConfig.SHORTCUT_URL : BuildConfig.SHORTCUT_GUIDE_URL;
+            stepTitle.setText(R.string.step1_title);
+            setupHint.setText(realLink ? R.string.step1_hint : R.string.step1_hint_guide);
+            shareLink.setVisibility(View.VISIBLE);
+            newCode.setVisibility(View.GONE);
+        } else {
+            payload = SetupPage.pairingCode(this);
+            stepTitle.setText(R.string.step2_title);
+            setupHint.setText(payload != null ? R.string.step2_hint : R.string.setup_needs_mode);
+            shareLink.setVisibility(View.GONE);
+            newCode.setVisibility(payload != null ? View.VISIBLE : View.GONE);
+        }
+        if (payload != null) {
+            if (!payload.equals(qrFor)) {
+                qr.setImageBitmap(qrBitmap(payload));
+                qrFor = payload;
             }
             qr.setAlpha(1f);
-            setupHint.setText(R.string.setup_scan);
-            shareLink.setVisibility(View.VISIBLE);
         } else {
             qr.setImageBitmap(null);
             qrFor = null;
-            qr.setAlpha(0.2f);
-            setupHint.setText(R.string.setup_needs_mode);
-            shareLink.setVisibility(View.GONE);
+            qr.setAlpha(0.15f);
         }
-        setupUrl.setText(on && wifi && LocalServer.isRunning() && !"?".equals(ip)
-                ? getString(R.string.setup_local, "http://" + ip + ":" + Prefs.PORT + "/setup?t=" + Prefs.token(this))
-                : "");
 
         renderHistory();
 
@@ -375,12 +386,28 @@ public class MainActivity extends Activity {
         }
     }
 
-    private void shareSetupLink() {
-        String url = SetupPage.onlineLink(this);
-        if (url == null) return;
+    private void shareShortcutLink() {
+        String url = BuildConfig.SHORTCUT_URL.isEmpty() ? BuildConfig.SHORTCUT_GUIDE_URL : BuildConfig.SHORTCUT_URL;
         Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, url);
-        startActivity(Intent.createChooser(send, getString(R.string.share_link)));
-        Toast.makeText(this, R.string.share_link_warn, Toast.LENGTH_LONG).show();
+        startActivity(Intent.createChooser(send, getString(R.string.share_shortcut)));
+    }
+
+    private Button stepButton(LinearLayout parent, int label, int which) {
+        Button b = new Button(this);
+        b.setAllCaps(false);
+        b.setText(label);
+        b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
+        b.setOnClickListener(v -> { step = which; refresh(); });
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, dp(52), 1);
+        p.setMargins(which == 1 ? 0 : dp(4), 0, which == 1 ? dp(4) : 0, 0);
+        parent.addView(b, p);
+        return b;
+    }
+
+    private void styleStep(Button b, boolean selected) {
+        b.setBackgroundTintList(ColorStateList.valueOf(selected ? ACCENT : 0x33888888));
+        b.setTextColor(selected ? Color.WHITE : sub.getCurrentTextColor());
+        b.setTypeface(null, selected ? Typeface.BOLD : Typeface.NORMAL);
     }
 
     private void askAppKey(boolean thenConnect) {
@@ -552,6 +579,13 @@ public class MainActivity extends Activity {
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         p.setMargins(left, top, 0, 0);
+        return p;
+    }
+
+    private LinearLayout.LayoutParams lpSize(int size, int top) {
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(size, size);
+        p.gravity = Gravity.CENTER_HORIZONTAL;
+        p.topMargin = top;
         return p;
     }
 
