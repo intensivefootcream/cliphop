@@ -5,13 +5,13 @@
 <p align="center">
   <a href="../../releases/latest"><img alt="Download APK" src="https://img.shields.io/badge/Download-APK-1FA68C?style=for-the-badge&logo=android&logoColor=white"></a>
   &nbsp;
-  <img alt="Android 10+" src="https://img.shields.io/badge/Android-10%2B-172B3A?style=for-the-badge">
+  <a href="#compatibility"><img alt="Android 10+" src="https://img.shields.io/badge/Android-10%2B-172B3A?style=for-the-badge"></a>
   &nbsp;
-  <img alt="iPhone: Shortcuts app" src="https://img.shields.io/badge/iPhone-Shortcuts%20app-172B3A?style=for-the-badge&logo=apple&logoColor=white">
+  <a href="#on-the-iphone-one-time-about-5-minutes"><img alt="iPhone: Shortcuts app" src="https://img.shields.io/badge/iPhone-Shortcuts%20app-172B3A?style=for-the-badge&logo=apple&logoColor=white"></a>
   &nbsp;
-  <img alt="Size about 100 KB" src="https://img.shields.io/badge/Size-~100%20KB-172B3A?style=for-the-badge">
+  <a href="#build-from-source"><img alt="Size about 100 KB" src="https://img.shields.io/badge/Size-~100%20KB-172B3A?style=for-the-badge"></a>
   &nbsp;
-  <img alt="ClipHop server: none" src="https://img.shields.io/badge/ClipHop%20server-none-2E9E5B?style=for-the-badge">
+  <a href="#permissions"><img alt="ClipHop server: none" src="https://img.shields.io/badge/ClipHop%20server-none-2E9E5B?style=for-the-badge"></a>
 </p>
 
 <p align="center"><b>Copy something on your iPhone, tap once, and it's on your Android device's clipboard. No account with us, no server in between.</b></p>
