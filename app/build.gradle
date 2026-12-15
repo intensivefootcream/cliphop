@@ -24,8 +24,8 @@ android {
         applicationId 'app.cliphop'
         minSdk 29
         targetSdk 35
-        versionCode 3
-        versionName '1.2'
+        versionCode 4
+        versionName '1.2.1'
         buildConfigField 'String', 'DROPBOX_APP_KEY', "\"${dropboxKey}\""
         buildConfigField 'String', 'SHORTCUT_URL', "\"${shortcutUrl}\""
         buildConfigField 'String', 'SHORTCUT_GUIDE_URL', "\"${shortcutGuide}\""

@@ -75,15 +75,16 @@ h1{font-size:27px;margin:4px 0 6px}
   var OFF = '<span class="off">off</span>', ON = '<span class="on">on</span>';
   var steps = [
     ['📁','#1E88E5','Get File from Folder','get file',[
-      '<span class="k">Folder</span> Shortcuts · <span class="k">File Path</span> ' + C('ClipHop.json'),
-      '<span class="must">⚠️ Tap the <b>˅</b> arrow on this action and turn <b>Error If Not Found</b> ' + OFF + '. It\'s on by default, and the very first run fails with “ClipHop.json couldn\'t be opened” if you skip this.</span>']],
+      '<span class="k">Folder</span> Shortcuts · <span class="k">File Path</span> ' + C('ClipHop.txt'),
+      '<span class="must">⚠️ Tap the <b>˅</b> arrow on this action and turn <b>Error If Not Found</b> ' + OFF + '. It\'s on by default, and the very first run fails with “ClipHop.txt couldn\'t be opened” if you skip this.</span>']],
     ['⑂','#8E8E93','If','if',[ P('File') + ' <span class="k">does not have any value</span>']],
     'B:IF NOT PAIRED YET',
     ['📷','#FF9500','Scan QR or Barcode','scan qr',[]],
     ['💾','#1E88E5','Save File','save file',[
       'Save ' + P('QR/Barcode') + ' to <b>Shortcuts</b>',
-      'Tap <b>˅</b>: <span class="k">Ask Where to Save</span> ' + OFF + ' · <span class="k">Subpath</span> ' + C('ClipHop.json'),
-      '<span class="k">Overwrite If File Exists</span> ' + ON]],
+      'Tap <b>˅</b>: <span class="k">Ask Where to Save</span> ' + OFF + ' · <span class="k">Subpath</span> ' + C('ClipHop.txt'),
+      '<span class="k">Overwrite If File Exists</span> ' + ON,
+      '<span class="must">⚠️ Keep the name <b>ClipHop.txt</b> in both places. Shortcuts saves text as .txt, so any other ending makes it ask for the code every time.</span>']],
     ['⚠️','#FFCC00','Show Alert','show alert',[ C('✅ Paired with ClipHop. Copy something and run me again.'), '<span class="k">Show Cancel Button</span> ' + OFF]],
     ['⛔','#8E8E93','Stop This Shortcut','stop',[]],
     'E:End If (leave Otherwise empty)',

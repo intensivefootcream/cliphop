@@ -141,7 +141,7 @@ final class LocalServer {
             if (path.equals("/clip") && method.equals("POST")) {
                 if (!tokenOk(headers, uri)) {
                     Thread.sleep(600); // slows down guessing
-                    send(out, 401, "text/plain", "❌ ClipHop: the pairing code changed. In Files › iCloud Drive › Shortcuts, delete ClipHop.json, then run the Shortcut again to pair.");
+                    send(out, 401, "text/plain", "❌ ClipHop: the pairing code changed. In Files › iCloud Drive › Shortcuts, delete ClipHop.txt, then run the Shortcut again to pair.");
                     return;
                 }
                 String text = Clips.fromBody(body, headers.get("content-type"));

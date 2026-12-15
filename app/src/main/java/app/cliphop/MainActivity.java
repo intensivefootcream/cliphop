@@ -149,6 +149,9 @@ public class MainActivity extends Activity {
 
         // Modes
         column.addView(section(getString(R.string.modes_header)));
+        TextView intro = text(getString(R.string.modes_intro), 14, false);
+        intro.setAlpha(0.75f);
+        column.addView(intro, lp(0, 0));
         wifiSwitch = modeSwitch(column, R.string.mode_wifi, R.string.mode_wifi_why);
         wifiSwitch.setOnCheckedChangeListener((b, on) -> {
             if (updating) return;
@@ -184,7 +187,16 @@ public class MainActivity extends Activity {
             else connectDropbox();
         });
         dbxRow.addView(dbxButton);
-        column.addView(dbxRow, lp(dp(14), dp(4)));
+        lastBox.addView(dbxRow, lp(0, dp(6)));
+        Button ownKey = new Button(this, null, android.R.attr.borderlessButtonStyle);
+        ownKey.setAllCaps(false);
+        ownKey.setText(R.string.own_key_link);
+        ownKey.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+        ownKey.setTextColor(ACCENT);
+        ownKey.setOnClickListener(v -> askAppKey(false));
+        LinearLayout.LayoutParams okLp = lpWrap(0);
+        okLp.gravity = Gravity.START;
+        lastBox.addView(ownKey, okLp);
 
         // iPhone setup in two steps: ① get the Shortcut, ② pair it by scanning a code
         column.addView(section(getString(R.string.iphone_header)));
@@ -242,11 +254,6 @@ public class MainActivity extends Activity {
         batteryRow = new Row(column, getString(R.string.perm_battery), getString(R.string.perm_battery_why),
                 this::askBattery);
         tileRow = new Row(column, getString(R.string.add_tile), getString(R.string.add_tile_why), this::addTile);
-        Button ownKey = new Button(this);
-        ownKey.setAllCaps(false);
-        ownKey.setText(R.string.own_key);
-        ownKey.setOnClickListener(v -> askAppKey(false));
-        column.addView(ownKey, lpWrap(dp(12)));
 
         TextView foot = text(getString(R.string.footer), 13, false);
         foot.setAlpha(0.6f);
@@ -496,6 +503,8 @@ public class MainActivity extends Activity {
         return Bitmap.createBitmap(px, size, size, Bitmap.Config.ARGB_8888);
     }
 
+    private LinearLayout lastBox;
+
     private Switch modeSwitch(LinearLayout parent, int label, int why) {
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
@@ -512,6 +521,7 @@ public class MainActivity extends Activity {
         w.setAlpha(0.7f);
         box.addView(w);
         parent.addView(box, lp(0, dp(8)));
+        lastBox = box;
         return sw;
     }
 

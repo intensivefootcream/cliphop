@@ -7,7 +7,7 @@ import org.json.JSONObject;
 /**
  * iPhone pairing. The shared "Hop to Android" Shortcut holds no personal codes: on its
  * first run it scans the pairing code shown in ClipHop and saves it on the iPhone
- * (iCloud Drive › Shortcuts › ClipHop.json). This class makes that code, and the tiny
+ * (iCloud Drive › Shortcuts › ClipHop.txt). This class makes that code, and the tiny
  * pages the local server shows in a browser.
  */
 final class SetupPage {
