@@ -92,7 +92,7 @@ There is no ClipHop server. Your Android device is the receiver, and in Anywhere
 
 From then on: **copy → tap the Shortcut → paste on Android.** Put it on **Back Tap** (Settings → Accessibility → Touch → Back Tap) or the **Action button** for a one-tap send.
 
-<sub>With Dropbox connected, the Shortcut always sends through Dropbox, so it works on any network. Without Dropbox it sends over your Wi-Fi. The pairing code is saved on the iPhone in *iCloud Drive › Shortcuts › ClipHop.json*.</sub>
+<sub>With Dropbox connected, the Shortcut always sends through Dropbox, so it works on any network. Without Dropbox it sends over your Wi-Fi. The pairing code is saved on the iPhone in *iCloud Drive › Shortcuts › ClipHop.txt*.</sub>
 
 <details>
 <summary><b>Build the Shortcut yourself</b></summary>
@@ -123,9 +123,23 @@ Follow the [picture guide](https://intensivefootcream.github.io/cliphop/shortcut
 ## Troubleshooting
 
 <details>
+<summary><b>“The file ClipHop.txt doesn't exist” on the first run</b></summary>
+
+Open the Shortcut, tap the **˅** arrow on the first action (**Get File from Folder**) and turn **Error If Not Found** off. Run it again: it asks you to scan the **② Pair** code.
+
+</details>
+
+<details>
+<summary><b>It opens the camera every time</b></summary>
+
+The Shortcut can't find its saved pairing code. Shortcuts saves text as **.txt**, so the file name must be **ClipHop.txt** in both the first action (**Get File from Folder**) and **Save File**. In **Files → iCloud Drive → Shortcuts**, delete any old *ClipHop.json* files, then run it and scan **② Pair** once more.
+
+</details>
+
+<details>
 <summary><b>Pair again (new Wi-Fi address, new pairing code, Dropbox reconnected)</b></summary>
 
-1. On the iPhone, open **Files → iCloud Drive → Shortcuts** and delete **ClipHop.json**.
+1. On the iPhone, open **Files → iCloud Drive → Shortcuts** and delete **ClipHop.txt**.
 2. Run **Hop to Android** and scan **② Pair** in ClipHop again.
 </details>
 
@@ -176,7 +190,7 @@ ClipHop comes with its own Dropbox app key, which only identifies the app and st
 1. Open [dropbox.com/developers/apps/create](https://www.dropbox.com/developers/apps/create), choose **Scoped access** and **App folder**, and give it any name.
 2. On **Permissions**, tick `files.metadata.read`, `files.metadata.write`, `files.content.read` and `files.content.write`, then **Submit**.
 3. On **Settings**, add the redirect URI `http://localhost:8765/dropbox`.
-4. In ClipHop, tap **Use my own Dropbox app key**, paste the **App key**, and connect.
+4. In ClipHop, under **How clips arrive**, tap **Advanced: use my own Dropbox app key**, paste the **App key**, and connect.
 
 Your folder is then *Apps/<your app name>*, and the clip still goes to `/clip.txt` inside it.
 

@@ -22,9 +22,10 @@
 
     <string name="modes_header">HOW CLIPS ARRIVE</string>
     <string name="mode_wifi">Same Wi-Fi</string>
-    <string name="mode_wifi_why">Instant. The iPhone sends straight to this device. No account needed.</string>
+    <string name="modes_intro">Turn on one or both. When Dropbox is connected, the iPhone sends through Dropbox. Otherwise it uses Wi-Fi.</string>
+    <string name="mode_wifi_why">Instant, and needs no account. Works only while the iPhone and this device are on the same Wi-Fi.</string>
     <string name="mode_cloud">Anywhere, through your Dropbox</string>
-    <string name="mode_cloud_why">Works on any network. Clips pass through a folder in your own Dropbox and are deleted right after.</string>
+    <string name="mode_cloud_why">Works anywhere, even on mobile data. Each clip passes through the Apps/ClipHop folder in your own Dropbox and is deleted as soon as it arrives. No other server is involved.</string>
     <string name="connect_dropbox">Connect Dropbox</string>
     <string name="disconnect">Disconnect</string>
     <string name="disconnect_title">Disconnect Dropbox?</string>
@@ -38,6 +39,7 @@
     <string name="dbx_signed_out">Dropbox: signed out, connect again</string>
     <string name="no_browser">No web browser found to sign in to Dropbox.</string>
     <string name="own_key">Use my own Dropbox app key</string>
+    <string name="own_key_link">Advanced: use my own Dropbox app key</string>
     <string name="own_key_why">Optional. Paste the App key of a Dropbox app you created yourself (App folder access). Leave empty to use ClipHop’s.</string>
 
     <string name="iphone_header">SET UP YOUR IPHONE</string>
@@ -51,7 +53,7 @@
     <string name="setup_needs_mode">Switch on “Same Wi-Fi” or connect Dropbox above first.</string>
     <string name="share_shortcut">Share Shortcut link</string>
     <string name="new_code">New pairing code</string>
-    <string name="new_code_msg">Makes a new pairing code. Your iPhone must pair again: in Files › iCloud Drive › Shortcuts, delete ClipHop.json, then run the Shortcut and scan the new code.</string>
+    <string name="new_code_msg">Makes a new pairing code. Your iPhone must pair again: in Files › iCloud Drive › Shortcuts, delete ClipHop.txt, then run the Shortcut and scan the new code.</string>
 
     <string name="history_header">RECENT CLIPS</string>
     <string name="history_empty">Nothing yet. Run your Shortcut on the iPhone.</string>
