@@ -123,6 +123,13 @@ Follow the [picture guide](https://intensivefootcream.github.io/cliphop/shortcut
 ## Troubleshooting
 
 <details>
+<summary><b>“The file ClipHop.json doesn't exist” on the first run</b></summary>
+
+Open the Shortcut, tap the **˅** arrow on the first action (**Get File from Folder**) and turn **Error If Not Found** off. Run it again: it asks you to scan the **② Pair** code.
+
+</details>
+
+<details>
 <summary><b>Pair again (new Wi-Fi address, new pairing code, Dropbox reconnected)</b></summary>
 
 1. On the iPhone, open **Files → iCloud Drive → Shortcuts** and delete **ClipHop.json**.

@@ -32,7 +32,7 @@ h1{font-size:27px;margin:4px 0 6px}
 .p{display:inline-block;background:var(--pill);color:#fff;border-radius:7px;padding:0 7px;font-size:14px;line-height:22px;font-weight:600}
 .c{display:inline-block;background:rgba(127,127,127,.14);border-radius:7px;padding:0 7px;font:14px/22px ui-monospace,Menlo,monospace;word-break:break-all}
 .cp{border:0;background:none;color:var(--mint);font:600 13px system-ui;padding:0 0 0 4px;cursor:pointer}
-.off{color:#FF3B30;font-weight:600}.on{color:#34C759;font-weight:600}
+.off{color:#FF3B30;font-weight:600}.must{display:block;margin-top:6px;padding:8px 10px;border-radius:10px;background:rgba(255,59,48,.12);border:1px solid rgba(255,59,48,.45)}.on{color:#34C759;font-weight:600}
 .branch{border-left:3px solid var(--mint);margin-left:12px;padding-left:12px}
 .branch.o{border-color:#8E8E93}
 .lbl{font:700 13px system-ui;color:var(--muted);letter-spacing:.4px;margin:14px 0 2px 4px}
@@ -76,7 +76,7 @@ h1{font-size:27px;margin:4px 0 6px}
   var steps = [
     ['📁','#1E88E5','Get File from Folder','get file',[
       '<span class="k">Folder</span> Shortcuts · <span class="k">File Path</span> ' + C('ClipHop.json'),
-      'Tap <b>˅</b>: <span class="k">Error If Not Found</span> ' + OFF]],
+      '<span class="must">⚠️ Tap the <b>˅</b> arrow on this action and turn <b>Error If Not Found</b> ' + OFF + '. It\'s on by default, and the very first run fails with “ClipHop.json couldn\'t be opened” if you skip this.</span>']],
     ['⑂','#8E8E93','If','if',[ P('File') + ' <span class="k">does not have any value</span>']],
     'B:IF NOT PAIRED YET',
     ['📷','#FF9500','Scan QR or Barcode','scan qr',[]],
